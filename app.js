@@ -63,7 +63,7 @@ function renderSummary(totals, recordCount) {
   const latest = totals[totals.length - 1];
   if (latest) {
     document.getElementById("latest-isolates").textContent = numberFormat.format(latest.isolates);
-    document.getElementById("latest-year").textContent = "Calendar year " + latest.year + " · " + latest.pathogens.size + " pathogen categories";
+    document.getElementById("latest-year").textContent = "Calendar year " + latest.year + " · " + latest.pathogens.size + " pathogen categories" + (latest.year === 2026 ? " · Jan–Oct only (partial year)" : "");
   }
 }
 
@@ -72,7 +72,7 @@ function renderTable(totals) {
   body.innerHTML = "";
   for (const item of totals) {
     const row = document.createElement("tr");
-    [item.year, numberFormat.format(item.isolates), [...item.pathogens].sort().join(", ") || "—"].forEach(value => {
+    [(item.year === 2026 ? "2026 (Jan–Oct, partial)" : item.year), numberFormat.format(item.isolates), [...item.pathogens].sort().join(", ") || "—"].forEach(value => {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.appendChild(cell);
