@@ -1,0 +1,23 @@
+{
+  "sourceNote": "Values below are approximate visual digitizations from the user-provided image. The image contains plotted lines but no underlying numeric table, so values should be treated as estimates, not exact reported counts.",
+  "figureA": {
+    "years": [2009,2010,2011,2012,2013,2014,2015,2016,2017,2018],
+    "series": [
+      {"label":"All outbreaks","color":"#263238","values":[650,820,770,790,780,840,890,800,810,970]},
+      {"label":"Norovirus","color":"#5b9bd5","values":[200,300,220,280,260,285,320,325,325,275]},
+      {"label":"Unknown","color":"#70ad47","values":[200,240,275,235,200,190,210,180,170,245]},
+      {"label":"Other known","color":"#edc949","values":[60,75,105,115,115,160,140,110,130,195]},
+      {"label":"Salmonella","color":"#8064a2","values":[105,115,100,100,140,140,140,110,105,130]},
+      {"label":"Bacterial toxins","color":"#a5a5a5","values":[45,50,40,35,45,60,65,65,75,110]},
+      {"label":"STEC O157","color":"#ed7d31","values":[25,18,15,20,25,10,20,18,12,15]}
+    ]
+  },
+  "figureB": {
+    "years": [2009,2010,2011,2012,2013,2014,2015,2016,2017,2018],
+    "series": [
+      {"label":"Highest 10 reporters","color":"#287c91","values":[20,25,21,24.5,23.5,23.7,28,25.7,25.3,26]},
+      {"label":"Middle 31 reporters","color":"#9bb65b","values":[13,16.2,15.2,15.2,15.5,17,17.5,15.6,16.3,19]},
+      {"label":"Lowest 10 reporters","color":"#e58a35","values":[4,7,8.5,7.4,6.9,7.7,6.8,5.6,5.1,12.5]}
+    ]
+  }
+}
