@@ -37,6 +37,21 @@
       <p id="chart-status" class="status">Loading data…</p>
       <p class="chart-footnote">Left axis: FDA spending in billions of 2025 dollars. Right axis: BEAM Human-source Salmonella plus STEC O157:H7 isolates. FY and calendar-year labels are aligned for exploration but are not identical reporting periods. 2026 BEAM data is partial and is not included in the FDA comparison.</p>
     </section>
+
+    <section class="section-head table-head">
+      <div><p class="eyebrow">STATISTICAL COMPARISON</p><h2>Correlation between FDA spending and combined isolates</h2></div>
+      <p class="section-copy">Calculated from matched annual observations using inflation-adjusted FDA spending and filtered BEAM human isolates.</p>
+    </section>
+    <section class="stats correlation-stats" aria-live="polite">
+      <article class="stat-card"><p>Pearson correlation (r)</p><strong id="pearson-value">Calculating…</strong><small>Measures linear association</small></article>
+      <article class="stat-card"><p>Spearman rank correlation (ρ)</p><strong id="spearman-value">Calculating…</strong><small>Measures ranked, monotonic association</small></article>
+      <article class="stat-card"><p>Paired annual observations</p><strong id="correlation-n">—</strong><small id="correlation-years">—</small></article>
+    </section>
+    <section class="notice correlation-note">
+      <strong>How to interpret these coefficients</strong>
+      <p id="correlation-description">Calculating the association from the overlapping years…</p>
+      <p>The calculation uses complete matching years only (2018–2025 in the supplied data). The partial 2026 BEAM year is excluded. A correlation is not evidence that FDA spending caused a change in pathogen isolates. The sample contains only a small number of annual observations, and both measures may be influenced by other factors.</p>
+    </section>
     <section class="section-head table-head"><div><p class="eyebrow">FILTERED BEAM TOTALS</p><h2>Annual matching human isolates</h2></div>
       <p class="section-copy">The original CSV is retained unchanged. These totals are calculated after filtering the rows.</p></section>
     <section class="table-card"><div class="table-scroll"><table>

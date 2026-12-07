@@ -36,6 +36,7 @@ async function loadData() {
     renderSummary(totals, parsed.data.length, filteredRows.length);
     renderTable(totals);
     renderComparisonChart(totals, fda);
+    renderCorrelationAnalysis(totals, fda);
     renderOutbreakCharts(outbreak);
     status.textContent = "Loaded. BEAM includes human Salmonella and STEC O157:H7 isolates only. Outbreak reference charts are separate and approximate.";
   } catch (error) {
@@ -145,6 +146,72 @@ function renderComparisonChart(totals, fda) {
       }
     }
   });
+}
+
+
+function pearsonCorrelation(x, y) {
+  if (x.length !== y.length || x.length < 2) return null;
+  const meanX = x.reduce((sum, value) => sum + value, 0) / x.length;
+  const meanY = y.reduce((sum, value) => sum + value, 0) / y.length;
+  let numerator = 0, sumSquaresX = 0, sumSquaresY = 0;
+  for (let i = 0; i < x.length; i++) {
+    const dx = x[i] - meanX;
+    const dy = y[i] - meanY;
+    numerator += dx * dy;
+    sumSquaresX += dx * dx;
+    sumSquaresY += dy * dy;
+  }
+  const denominator = Math.sqrt(sumSquaresX * sumSquaresY);
+  return denominator === 0 ? null : numerator / denominator;
+}
+
+// Assign average ranks when tied values occur; Spearman is Pearson correlation
+// applied to the ranked observations.
+function averageRanks(values) {
+  const sorted = values.map((value, index) => ({ value, index }))
+    .sort((a, b) => a.value - b.value);
+  const ranks = Array(values.length);
+  let start = 0;
+  while (start < sorted.length) {
+    let end = start;
+    while (end + 1 < sorted.length && sorted[end + 1].value === sorted[start].value) end++;
+    const averageRank = (start + 1 + end + 1) / 2;
+    for (let i = start; i <= end; i++) ranks[sorted[i].index] = averageRank;
+    start = end + 1;
+  }
+  return ranks;
+}
+
+function renderCorrelationAnalysis(totals, fda) {
+  const beamByYear = new Map(totals.map(item => [item.year, item]));
+  // Use only complete shared years. The 2026 BEAM data is partial and has no
+  // corresponding FDA FY2026 observation in the supplied spending graph.
+  const paired = fda.years
+    .filter(item => item.year <= 2025 && beamByYear.has(item.year))
+    .sort((a, b) => a.year - b.year);
+  const cpiBase = fda.years.find(item => item.year === fda.baseYear)?.cpi;
+  const spending = paired.map(item =>
+    (item.budgetAuthorityMillions + item.userFeesMillions) * (cpiBase / item.cpi)
+  );
+  const isolates = paired.map(item => beamByYear.get(item.year).isolates);
+  const pearson = pearsonCorrelation(spending, isolates);
+  const spearman = pearsonCorrelation(averageRanks(spending), averageRanks(isolates));
+  const fmt = value => value === null ? "Not available" : value.toFixed(3);
+
+  document.getElementById("pearson-value").textContent = fmt(pearson);
+  document.getElementById("spearman-value").textContent = fmt(spearman);
+  document.getElementById("correlation-n").textContent = String(paired.length);
+  document.getElementById("correlation-years").textContent = paired.length
+    ? paired[0].year + "–" + paired[paired.length - 1].year
+    : "No overlapping years";
+
+  let description = "Not enough matching annual observations to calculate a reliable correlation.";
+  if (pearson !== null && spearman !== null) {
+    const direction = pearson > 0 ? "positive" : pearson < 0 ? "negative" : "approximately zero";
+    description = "In these " + paired.length + " paired years, the Pearson coefficient indicates a " +
+      direction + " linear association. Correlation describes co-movement only; it does not establish cause and effect.";
+  }
+  document.getElementById("correlation-description").textContent = description;
 }
 
 function renderOutbreakCharts(data) {
