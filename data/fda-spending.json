@@ -1,0 +1,15 @@
+{
+  "baseYear": 2025,
+  "sourceNote": "FDA annual totals for FY2018-FY2025 were read approximately from the user-supplied stacked-area graph, Figure 1: FDA Spending, by Source, FY1992-FY2025. The two plotted components are Budget Authority and User Fees. Values are rounded to the nearest $100 million because the source is an image, not a numerical data table. Total FDA spending is the sum of the two components.",
+  "cpiSource": "U.S. Bureau of Labor Statistics, CPI-U, U.S. city average, all items, annual averages (1982-84=100). 2025 is the BLS annual average.",
+  "years": [
+    {"year":2018,"fiscalYear":2018,"budgetAuthorityMillions":2800,"userFeesMillions":2500,"cpi":251.107,"approximate":true},
+    {"year":2019,"fiscalYear":2019,"budgetAuthorityMillions":3200,"userFeesMillions":2400,"cpi":255.657,"approximate":true},
+    {"year":2020,"fiscalYear":2020,"budgetAuthorityMillions":3300,"userFeesMillions":2700,"cpi":258.811,"approximate":true},
+    {"year":2021,"fiscalYear":2021,"budgetAuthorityMillions":3300,"userFeesMillions":2700,"cpi":270.970,"approximate":true},
+    {"year":2022,"fiscalYear":2022,"budgetAuthorityMillions":3400,"userFeesMillions":2900,"cpi":292.655,"approximate":true},
+    {"year":2023,"fiscalYear":2023,"budgetAuthorityMillions":3600,"userFeesMillions":3100,"cpi":304.702,"approximate":true},
+    {"year":2024,"fiscalYear":2024,"budgetAuthorityMillions":3600,"userFeesMillions":3300,"cpi":313.689,"approximate":true},
+    {"year":2025,"fiscalYear":2025,"budgetAuthorityMillions":3600,"userFeesMillions":3400,"cpi":321.943,"approximate":true}
+  ]
+}
