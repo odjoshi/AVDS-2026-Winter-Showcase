@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare inflation-adjusted FDA spending with annual human foodborne pathogen isolate counts from the BEAM dataset.">
+  <meta name="description" content="Compare FDA spending, selected BEAM human pathogen isolates, and historical foodborne outbreak trends.">
   <title>FDA Spending & Foodborne Pathogen Trends</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,82 +13,54 @@
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">AVDS · DATA EXPLORATION</p>
-      <h1>FDA spending &<br><span>foodborne pathogen trends</span></h1>
-      <p class="intro">An annual comparison of inflation-adjusted FDA funding and human pathogen isolates reported in the BEAM surveillance dataset.</p>
-      <div class="hero-note"><span class="dot"></span> The comparison covers years available in both datasets.</div>
-    </div>
-  </header>
-
+  <header class="hero"><div class="hero-inner">
+    <p class="eyebrow">AVDS · DATA EXPLORATION</p>
+    <h1>FDA spending &<br><span>foodborne pathogen trends</span></h1>
+    <p class="intro">A comparison of inflation-adjusted FDA funding, selected human pathogen isolates in BEAM, and historical foodborne outbreak patterns.</p>
+    <div class="hero-note"><span class="dot"></span> Each chart keeps its original measurement and time period distinct.</div>
+  </div></header>
   <main class="wrap">
-    <section class="notice" aria-label="Important data limitation">
+    <section class="notice" aria-label="Important data limitations">
       <strong>Important measurement note</strong>
-      <p>The BEAM file counts <b>pathogen isolates</b>, not confirmed individual illnesses. This dashboard sums the “Number of isolates” for all pathogen categories where “Source Type” is “Human.” It must not be interpreted as the total number of people who became ill.</p>
+      <p>BEAM records are <b>pathogen isolates</b>, not confirmed individual illnesses. The filtered BEAM series includes only Human-source <b>Salmonella</b> and <b>STEC O157:H7</b> isolates because these are the named categories that overlap with Figure A. The outbreak figures count outbreaks, not isolates or people who became ill. Graph readings are approximate estimates digitized from the supplied image.</p>
     </section>
-
-    <section class="section-head">
-      <div><p class="eyebrow">THE OVERVIEW</p><h2>Two measures, one timeline</h2></div>
-      <p class="section-copy">FDA spending is shown in constant 2025 dollars. Human isolates are summed across all pathogens for each calendar year.</p>
-    </section>
-
+    <section class="section-head"><div><p class="eyebrow">THE OVERVIEW</p><h2>FDA funding and matching BEAM isolates</h2></div>
+      <p class="section-copy">BEAM is filtered to human Salmonella and STEC O157:H7 only. FDA spending is adjusted to constant 2025 dollars.</p></section>
     <section class="stats" aria-live="polite">
-      <article class="stat-card"><p>BEAM years detected</p><strong id="years-range">Loading…</strong><small id="records-note">Reading dataset</small></article>
-      <article class="stat-card"><p>Human isolates in latest year</p><strong id="latest-isolates">—</strong><small id="latest-year">—</small></article>
-      <article class="stat-card"><p>FDA spending, FY2025</p><strong>$7.0B</strong><small>Approx. $7.0 billion, from supplied graph</small></article>
+      <article class="stat-card"><p>BEAM years detected</p><strong id="years-range">Loading…</strong><small id="records-note">Filtering source records</small></article>
+      <article class="stat-card"><p>Matching human isolates in latest year</p><strong id="latest-isolates">—</strong><small id="latest-year">—</small></article>
+      <article class="stat-card"><p>FDA spending, FY2025</p><strong>$7.0B</strong><small>Approximate total read from supplied FDA graph</small></article>
     </section>
-
     <section class="chart-card">
-      <div class="chart-heading">
-        <div><p class="eyebrow">YEAR-BY-YEAR COMPARISON</p><h2>FDA funding and human isolates</h2></div>
-        <span class="tag">2018–2025 overlap</span>
-      </div>
-      <div class="legend-note">
-        <span><i class="legend-blue"></i> FDA total spending (2025 dollars)</span>
-        <span><i class="legend-orange"></i> Human pathogen isolates</span>
-      </div>
-      <div class="chart-area"><canvas id="comparison-chart" role="img" aria-label="Line chart comparing FDA total spending in 2025 dollars with human pathogen isolate counts from 2018 through 2025"></canvas></div>
-      <p id="chart-status" class="status">Loading BEAM data…</p>
-      <p class="chart-footnote">The left axis is FDA spending in billions of 2025 dollars; the right axis is the annual count of human pathogen isolates. FDA budget authority and user-fee values for FY2018–FY2025 are approximate readings from the supplied FDA spending graph, rounded to the nearest $100 million. The fiscal-year and calendar-year labels are aligned by year for comparison, not because the periods are identical.</p>
+      <div class="chart-heading"><div><p class="eyebrow">YEAR-BY-YEAR COMPARISON</p><h2>FDA funding and matching human isolates</h2></div><span class="tag">2018–2025 overlap</span></div>
+      <div class="chart-area"><canvas id="comparison-chart" role="img" aria-label="FDA spending and human Salmonella and STEC O157:H7 isolates, 2018 to 2025"></canvas></div>
+      <p id="chart-status" class="status">Loading data…</p>
+      <p class="chart-footnote">Left axis: FDA spending in billions of 2025 dollars. Right axis: BEAM Human-source Salmonella plus STEC O157:H7 isolates. FY and calendar-year labels are aligned for exploration but are not identical reporting periods. 2026 BEAM data is partial and is not included in the FDA comparison.</p>
     </section>
-
-    <section class="section-head table-head">
-      <div><p class="eyebrow">UNDERLYING TOTALS</p><h2>Annual BEAM human isolates</h2></div>
-      <p class="section-copy">All five pathogen categories are included. Non-human samples are excluded. BEAM 2026 data currently covers January–October only and is not a full-year total.</p>
-    </section>
-    <section class="table-card">
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>Calendar year</th><th>Human isolates (all pathogens)</th><th>Pathogens included</th></tr></thead>
-          <tbody id="annual-table"><tr><td colspan="3">Loading data…</td></tr></tbody>
-        </table>
-      </div>
-    </section>
-
+    <section class="section-head table-head"><div><p class="eyebrow">FILTERED BEAM TOTALS</p><h2>Annual matching human isolates</h2></div>
+      <p class="section-copy">The original CSV is retained unchanged. These totals are calculated after filtering the rows.</p></section>
+    <section class="table-card"><div class="table-scroll"><table>
+      <thead><tr><th>Calendar year</th><th>Salmonella isolates</th><th>STEC O157:H7 isolates</th><th>Combined total</th></tr></thead>
+      <tbody id="annual-table"><tr><td colspan="4">Loading data…</td></tr></tbody>
+    </table></div></section>
+    <section class="section-head table-head"><div><p class="eyebrow">SUPPLEMENTAL SOURCE GRAPH · FIGURE A</p><h2>Foodborne outbreaks by cause, 2009–2018</h2></div>
+      <p class="section-copy">The categories are reproduced as separate outbreak counts from the supplied image. They are not BEAM isolate counts.</p></section>
+    <section class="chart-card"><div class="chart-area"><canvas id="outbreak-chart" role="img" aria-label="Approximate foodborne outbreaks by cause from 2009 through 2018"></canvas></div>
+      <p class="chart-footnote">Approximate visual readings of Figure A. “All outbreaks” is the overall total; the etiologic categories are shown separately and should not be added to it. The source image does not include a numeric data table.</p></section>
+    <section class="section-head table-head"><div><p class="eyebrow">SUPPLEMENTAL SOURCE GRAPH · FIGURE B</p><h2>Average outbreaks per state by reporter group</h2></div>
+      <p class="section-copy">Reporter groups are defined in the supplied image as highest 10, middle 31, and lowest 10 reporters.</p></section>
+    <section class="chart-card"><div class="chart-area"><canvas id="reporter-chart" role="img" aria-label="Average outbreaks per state by reporting group from 2009 through 2018"></canvas></div>
+      <p class="chart-footnote">Approximate visual readings of Figure B. These are average outbreak counts per state, not rates per population and not pathogen-specific values.</p></section>
     <section class="method-grid">
-      <article class="method-card">
-        <p class="eyebrow">HOW IT IS CALCULATED</p>
-        <h3>BEAM annual totals</h3>
-        <ol>
-          <li>Keep rows where <code>Source Type = Human</code>.</li>
-          <li>Convert the <code>Year</code> and <code>Number of isolates</code> fields to numbers.</li>
-          <li>Group by year and sum isolates across all pathogen categories.</li>
-        </ol>
-      </article>
-      <article class="method-card">
-        <p class="eyebrow">INFLATION ADJUSTMENT</p>
-        <h3>Constant 2025 dollars</h3>
-        <p>FDA spending is multiplied by the ratio of the 2025 annual-average CPI-U to the CPI-U for the spending year: <code>nominal amount × (CPI 2025 ÷ CPI year)</code>. CPI-U is the U.S. city average, all items.</p>
-      </article>
+      <article class="method-card"><p class="eyebrow">BEAM FILTER</p><h3>Matching pathogen selection</h3>
+        <ol><li>Keep <code>Source Type = Human</code>.</li><li>Include all <code>Salmonella</code> records.</li><li>Include <code>STEC</code> records whose Serotype/Species begins with <code>O157</code> (the BEAM file lists O157:H7).</li><li>Sum <code>Number of isolates</code> by year and pathogen.</li></ol></article>
+      <article class="method-card"><p class="eyebrow">INFLATION ADJUSTMENT</p><h3>Constant 2025 dollars</h3>
+        <p>FDA spending is adjusted using annual-average CPI-U: <code>nominal spending × (2025 CPI ÷ year CPI)</code>. FDA spending estimates are read from the supplied FDA graph and rounded because the source is an image.</p></article>
     </section>
-
-    <footer>
-      <p><b>Sources</b></p>
-      <p>BEAM Dashboard Report Data (CSV supplied with this project); FDA spending-by-source graph supplied for this project (Figure 1, FY1992–FY2025); U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/regions/mid-atlantic/data/ConsumerPriceIndexAnnualandSemiAnnual_Table.htm" target="_blank" rel="noopener">annual-average CPI-U</a>.</p>
-      <p class="disclaimer">This is an educational comparison. It does not establish that changes in FDA funding caused changes in pathogen isolates or illness rates. BEAM surveillance isolates are not a population incidence rate.</p>
+    <footer><p><b>Sources</b></p>
+      <p>BEAM Dashboard Report Data (CSV supplied with this project); FDA spending-by-source graph supplied for this project (Figure 1, FY1992–FY2025); outbreak graph supplied for this project (Figures A and B, 2009–2018); U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/regions/mid-atlantic/data/ConsumerPriceIndexAnnualandSemiAnnual_Table.htm" target="_blank" rel="noopener">annual-average CPI-U</a>.</p>
+      <p class="disclaimer">The BEAM isolate series, outbreak counts, average outbreaks per state, and FDA spending are different measures. This exploratory comparison does not show that FDA funding caused changes in outbreaks or isolates. The outbreak graph's underlying numeric values were not supplied; plotted values are visual estimates.</p>
     </footer>
   </main>
   <script src="app.js"></script>
-</body>
-</html>
+</body></html>
