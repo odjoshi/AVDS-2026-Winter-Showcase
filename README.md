@@ -1,45 +1,60 @@
 # AVDS-2026-Winter-Showcase
 
-A small static dashboard comparing FDA spending with human-source foodborne pathogen isolates in the supplied BEAM surveillance export.
+An educational dashboard comparing FDA spending, selected human pathogen isolates in the BEAM surveillance export, and historical foodborne outbreak patterns.
 
 ## Run the dashboard
 
-Because the page loads a CSV with browser `fetch()`, serve the repository through a local web server rather than opening `index.html` as a file.
+Because the page loads the CSV and JSON data with browser `fetch()`, serve the repository through a local web server rather than opening `index.html` directly.
 
-For example, in the Codespace terminal:
+In the Codespace terminal:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open the forwarded port 8000 in the Codespaces Ports panel.
-
-The page can also be published with GitHub Pages: repository **Settings → Pages → Deploy from a branch → main (or the merged feature branch) → / (root)**.
+Then open forwarded port 8000 in the Codespaces Ports panel.
 
 ## Files
 
-- `index.html` — dashboard structure
+- `index.html` — dashboard structure and chart sections
 - `styles.css` — responsive layout
-- `app.js` — BEAM CSV parsing, annual aggregation, and Chart.js visualization
+- `app.js` — BEAM filtering, annual aggregation, and Chart.js visualizations
 - `data/fda-spending.json` — FDA spending estimates and annual CPI-U values
-- `BEAM_Dashboard_-_Report_Data_20261206.csv` — supplied BEAM data
+- `data/outbreak-graph-estimates.json` — approximate values visually read from the supplied 2009–2018 outbreak graph
+- `BEAM_Dashboard_-_Report_Data_20261206.csv` — original BEAM source data, retained unchanged
 
 ## Methodology and limitations
 
-- The BEAM dataset's `Source Type` is filtered to `Human`.
-- The `Number of isolates` values are summed by year across all pathogen categories.
-- Isolates are **not** confirmed individual illnesses, unique people, or a population illness rate. The chart and table use the term *human pathogen isolates* to avoid overstating what the source measures.
-- The BEAM export has full January–December coverage for 2018–2025. 2026 currently contains January–October only and is marked as partial; it is excluded from the FDA comparison chart.
-- FDA spending values for FY2018–FY2024 are approximate estimates read from the supplied CRS stacked-area chart. FY2025 is a rounded total based on FDA's published budget summary. Replace these with exact year-specific FDA budget authority and user-fee totals if a source table is supplied.
+### BEAM isolate filter
+
+- The original CSV is not overwritten.
+- Dashboard calculations retain rows where `Source Type = Human`.
+- Include all `Salmonella` records.
+- Include `STEC` records where `Serotype/Species` begins with `O157` (the file identifies O157:H7).
+- Sum `Number of isolates` by year and pathogen.
+- BEAM `Number of isolates` are surveillance isolate counts, not confirmed individual illnesses, unique people, or a population illness rate.
+- The BEAM export spans 2018–2026; 2026 is a partial year and is excluded from the FDA comparison when there is no matching FDA year.
+
+### Supplied outbreak figures
+
+- Figure A shows outbreak counts by cause from 2009–2018.
+- Figure B shows average outbreaks per state for the highest 10, middle 31, and lowest 10 reporters.
+- The image does not include a numeric source table. The plotted values in `data/outbreak-graph-estimates.json` are approximate visual digitizations and must not be cited as exact counts.
+- Outbreak counts and average outbreaks per state are not BEAM isolate counts or individual illness counts. They are displayed in separate charts, not added to BEAM values.
+- Only Salmonella and STEC O157 are pathogen categories shared between the BEAM CSV and Figure A. The BEAM export does not provide Norovirus, bacterial toxins, unknown, or other-known categories.
+
+### FDA spending
+
+- FDA budget authority and user-fee values are approximate readings from the supplied FY1992–FY2025 graph, rounded to the nearest $100 million.
 - FDA values are adjusted to 2025 dollars using annual-average CPI-U (U.S. city average, all items): nominal spending × (2025 CPI-U ÷ year CPI-U).
-- FDA fiscal years and BEAM calendar years are aligned by year label for exploratory comparison. The periods are not identical.
-- Correlation or visual co-movement does not establish that FDA spending caused changes in pathogen isolates.
+- FDA fiscal years and BEAM calendar years are aligned by year label for exploratory comparison; they are not identical reporting periods.
+- The comparison does not establish that changes in FDA spending caused changes in outbreaks or isolates.
 
 ## Sources
 
 - BEAM Dashboard Report Data, supplied CSV.
-- Congressional Research Service, [The Food and Drug Administration (FDA) Budget: Fact Sheet](https://www.everycrsreport.com/reports/R44576.html) and the user-supplied spending chart.
-- U.S. Food and Drug Administration, [FDA at a Glance](https://www.fda.gov/media/190769/download).
+- FDA spending-by-source graph supplied for this project (Figure 1, FY1992–FY2025).
+- Foodborne outbreak graph supplied for this project (Figures A and B, 2009–2018).
 - U.S. Bureau of Labor Statistics, [annual-average CPI-U data](https://www.bls.gov/regions/mid-atlantic/data/ConsumerPriceIndexAnnualandSemiAnnual_Table.htm).
 
 ## Libraries
